@@ -793,7 +793,7 @@
       <!-- Passo 2: Verifica Reale sul Contenuto Risolto in Verde -->
       <div id="ver-question-box" class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4 space-y-3">
         <p id="ver-question-text" class="font-extrabold text-indigo-950 text-sm sm:text-base">
-          2. Domanda di verifica: ...
+          2. Prova di completamento: ...
         </p>
         <div id="ver-options-container" class="space-y-2">
           <!-- Opzioni generate dinamicamente -->
@@ -1389,27 +1389,10 @@
     function speakVerificationPrompt() {
       const current = state.activeStep;
       const verData = SEQUENTIAL_APPS[current].verification;
-      speakText(`Verifica Tappa ${current}. Controlla che tutte le risposte siano verdi e non rosse. Domanda di verifica: ${verData.question}`);
+      speakText(`Verifica Tappa ${current}. Prima domanda: hai completato l'esercizio su LearningApps con tutte le risposte corrette? Seconda domanda: ${verData.question}`);
     }
 
     function showVerificationError(msg) {
-      playNotificationTone('locked');
-      const box = document.getElementById('ver-feedback-box');
-      const txt = document.getElementById('ver-feedback-text');
-      txt.innerText = msg;
-      box.classList.remove('hidden');
-    }
-
-    function submitStepVerification() {
-      const current = state.activeStep;
-      const mod = state.modules[current];
-      const verData = SEQUENTIAL_APPS[current].verification;
-
-      if (verificationSelection.completedCleanly === null) {
-        showVerificationError("Seleziona al punto 1 se nell'esercizio le risposte sono tutte VERDI o se ce n'è ancora qualcuna ROSSA.");
-        return;
-      }
-
       // VINCOLO 1: Se l'esercizio ha ancora elementi in ROSSO o non è completato, impedisce il passaggio!
       if (verificationSelection.completedCleanly === false) {
         mod.attempts++;
@@ -1548,6 +1531,7 @@
           icon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i>`;
           sub.innerText = isCurrent ? "Completata (In revisione)" : "Completata ✓ (Clicca per rivedere)";
         } else {
+          // unlocked (in corso)
           btn.className = isCurrent
             ? "text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-indigo-950 shadow-md ring-2 ring-indigo-300 transition-all flex flex-col justify-between gap-2"
             : "text-left p-4 rounded-2xl border-2 border-indigo-200 bg-white hover:bg-indigo-50/50 text-slate-800 transition-all flex flex-col justify-between gap-2";
